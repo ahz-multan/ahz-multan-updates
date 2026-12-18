@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AHZ Multan Updates</title>
+<style>
+/* Colours: white, blue and red only */
+:root{
+  --bg:#ffffff; --ink:#10294f; --muted:#47628c; --line:#c9d8ef;
+  --navy:#0b3d91; --soft:#eaf1fb;
+  --red:#c1272d; --red-bg:#fdecec;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 48px}
+h1{font-size:1.45rem;line-height:1.25;margin:0}
+.date{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+.howto{margin:16px 0 0;font-size:1rem}
+.warn{background:var(--red-bg);border:1px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.98rem}
+.warn p{margin:0}
+.warn p+p{margin-top:6px}
+.warn b{color:var(--red)}
+
+/* Big simple buttons */
+nav.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+nav.tabs button{min-height:56px;border:2px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:12px;padding:10px 8px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Search */
+.search{margin-top:18px}
+.search label{display:block;font-weight:700;margin-bottom:6px}
+.search input{width:100%;min-height:56px;border:2px solid var(--line);border-radius:12px;
+  padding:12px 14px;font:inherit;font-size:1.05rem;background:var(--bg);color:var(--ink)}
+.clearbtn{margin-top:8px;min-height:44px;border:0;background:none;color:var(--navy);
+  font:inherit;font-weight:700;cursor:pointer;padding:6px 0;text-decoration:underline}
+.count{color:var(--muted);margin:16px 0 0;font-size:.95rem}
+
+/* Simple list, no cards */
+.item{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.item.old{opacity:.65}
+.item .when{color:var(--muted);font-size:.9rem;margin:0}
+.item h3{margin:4px 0 6px;font-size:1.12rem;line-height:1.35}
+.item p{margin:0}
+.tag{display:inline-block;font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 10px;margin:0 6px 8px 0}
+.tag-verify{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.tag-restrict{background:var(--red);color:#fff}
+.tag-old{background:var(--soft);color:var(--muted)}
+.doclink{display:inline-block;margin-top:10px;font-weight:700;color:var(--navy);min-height:44px;padding:8px 0}
+.pending{color:var(--muted);font-style:italic;margin-top:8px;font-size:.95rem}
+.empty{padding:36px 0;text-align:center;color:var(--muted)}
+
+/* Plain info box */
+.box{background:var(--soft);border-radius:12px;padding:16px;margin-top:18px}
+.box h3{margin:0 0 8px;font-size:1.05rem}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:6px 0}
+.box p{margin:0}
+.box p+p{margin-top:8px}
+
+/* Documents */
+h2{font-size:1.25rem;margin:26px 0 6px}
+.sub{color:var(--muted);margin:0}
+.biglink{display:flex;align-items:center;min-height:56px;background:var(--navy);color:#fff;
+  text-decoration:none;font-weight:700;border-radius:12px;padding:12px 16px;margin-top:12px}
+.biglink.alt{background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+.country{margin-top:22px}
+.country h3{margin:0 0 4px;font-size:1.05rem}
+.country ul{margin:0;padding-left:20px}
+.country li{margin:3px 0}
+.note{color:var(--muted);font-size:.92rem}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>AHZ Multan — Updates</h1>
+  <p class="date">Updates from the Pakistan Team group · 18 October – 18 December 2026</p>
+
+  <p class="howto"><b>How to use:</b> tap one button below, then search for a university name.</p>
+
+  <div class="warn">
+    <p><b>If it says VERIFY, do not tell the client</b> — confirm with the group or the university first.</p>
+    <p><b>Nottingham Trent</b> and <b>University of Nottingham</b> are two different universities. Do not mix them up.</p>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button type="button" data-v="week" aria-selected="true">Latest Updates</button>
+    <button type="button" data-v="all" aria-selected="false">All Updates</button>
+    <button type="button" data-v="closed" aria-selected="false">Closed / Restricted</button>
+    <button type="button" data-v="docs" aria-selected="false">Documents</button>
+  </nav>
+
+  <section id="view-list">
+    <div class="search">
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="Type a university name… e.g. Goldsmiths" aria-label="Search updates">
+      <button type="button" class="clearbtn" id="clear" hidden>Clear search</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="extra"></div>
+    <div id="list"></div>
+    <p class="empty" id="empty" hidden>Nothing found. Check the spelling and try again.</p>
+  </section>
+
+  <section id="view-docs" hidden>
+    <h2>Documents</h2>
+    <p class="sub">All documents are on Google Drive. You must be <b>signed in with your company email</b> to open them. If it asks for permission, you are signed in with the wrong account, or access has not been granted yet.</p>
+
+    <a class="biglink" href="https://drive.google.com/drive/folders/1kgiExmZZ2P2KdnvvS9KTIkRP1um-JRnJ" target="_blank" rel="noopener">Open Multi-Destination documents (21 files)</a>
+    <a class="biglink alt" href="https://drive.google.com/drive/folders/1c-DelAwXIQNKPrfdyZQP4Xd2P6EX6dy-" target="_blank" rel="noopener">Open AHZ Multan branch Drive</a>
+    <a class="biglink alt" href="https://docs.google.com/spreadsheets/d/1-qVJe_1FdDyyWIOoIb8bum-SlzZw0g1cZ6pyL5Kti14/edit" target="_blank" rel="noopener">Open INDEX sheet</a>
+
+    <div class="country"><h3>Australia</h3><ul>
+      <li>AUS Visa process 2025</li><li>Finance &amp; Sponsor Affidavit Template</li></ul></div>
+    <div class="country"><h3>Germany</h3><ul>
+      <li>Public University List</li><li>Public Intake 2026–27</li><li>SOP Template</li>
+      <li>Germany Study Opportunities (group PDF, 3 Dec — upload pending)</li></ul></div>
+    <div class="country"><h3>France</h3><ul>
+      <li>Visa Process</li><li>Attestation</li><li>Universities list</li><li>Presentation</li></ul></div>
+    <div class="country"><h3>Dubai (UAE)</h3><ul>
+      <li>Dubai Universities</li></ul></div>
+    <div class="country"><h3>Sweden</h3><ul>
+      <li>Visa &amp; Finance</li><li>University List 2026</li><li>Attestation</li><li>Presentation</li></ul></div>
+    <div class="country"><h3>Turkey</h3><ul>
+      <li>Study Visa Documents</li><li>New Visa Checklist</li><li>Presentation</li>
+      <li>Document Attestation Guideline — compulsory (group PDF, 18 Dec — upload pending)</li></ul></div>
+    <div class="country"><h3>Malaysia</h3><ul>
+      <li>MAHSA University PDF</li>
+      <li>MAHSA Process Guidelines + Application Process (group PDFs, 18 Dec — upload pending)</li>
+      <li>Asia Pacific University entry requirements (group PDF, 17 Dec — upload pending)</li></ul></div>
+    <div class="country"><h3>United Kingdom</h3><ul>
+      <li>UK Student Visa Guide (group PDF, 18 Dec — upload pending)</li>
+      <li>Nottingham Trent Pakistan Recruitment &amp; Compliance Updates (group DOCX, 18 Dec — upload pending)</li>
+      <li>Old closure / restrictions sheet — under the Closed / Restricted button (verify before quoting)</li></ul></div>
+    <div class="country"><h3>Canada</h3><ul>
+      <li>Canada Agent Training 2026 (group PDF, 17 Dec — upload pending)</li></ul></div>
+    <div class="country"><h3>New Zealand</h3><ul>
+      <li>NZ presentation — still in the Turkey folder, needs to be moved</li></ul>
+      <p class="note">Remaining folder fixes: MAHSA duplicate copy, NZ presentation move, create a UK folder.</p></div>
+
+    <h2>Product 2026 — Fees sheet</h2>
+    <p class="sub">129 institutions, 9 countries: fees, deposit, scholarship, English requirement, intakes, dependent rules.</p>
+    <div class="warn">
+      <p><b>This sheet has not been updated since 15 September.</b> Always verify fees or deposit before telling a client. Use the country tabs — the "All Institutions" tab is incomplete.</p>
+    </div>
+    <a class="biglink" href="https://docs.google.com/spreadsheets/d/1ogZB8jEA6sFTEyrT8kasHfY4DIbJVlOT/edit" target="_blank" rel="noopener">Open Product 2026 sheet (company login)</a>
+    <p class="note" style="margin-top:12px">Institutions by country: France 26 · Turkey 19 · Germany 18 · New Zealand 18 · Australia 15 · Sweden 10 · Dubai 10 · Ireland 9 · Malaysia 4. (record as of 18 December 2026)</p>
+  </section>
+
+  <footer>
+    <p>This is the team's internal record; it contains no student's personal data. If a new update comes in the group and something here is outdated, the new update is correct — let us know so the record can be fixed.</p>
+  </footer>
+</main>
+
+<script>
+var DATA = [{"date": "2026-12-18", "country": "Pakistan", "title": "Record Keeping & Branch Guidelines", "cat": "07 Compliance", "what": "Every branch must maintain a dedicated Drive folder for all Pakistan Team Group updates and keep it current", "by": "AHZ Pakistan Team", "status": "Current", "link": ""}, {"date": "2026-12-18", "country": "Pakistan", "title": "CRM Record Keeping & Student Communication Compliance", "cat": "07 Compliance", "what": "All leads from any source (social media, referrals, walk-ins, events) must be fully documented in CRM; failure = strict disciplinary action; immediate effect", "by": "Abdullah Relationship", "status": "Current", "link": ""}, {"date": "2026-12-18", "country": "UK", "title": "Nottingham Trent University - Pakistan Recruitment & Compliance Updates", "cat": "01 University Updates", "what": "DOCX shared in group (1 page). NOTE: Nottingham TRENT is a different university from University of Nottingham - do not mix in counselling or posts", "by": "Abdullah", "status": "Current", "link": "Attachment in group 18 Dec - download pending"}, {"date": "2026-12-18", "country": "UK", "title": "UK Student Visa Guide for International Students", "cat": "03 Visa Guidelines", "what": "PDF 5 pages shared in group", "by": "Abdullah", "status": "Current", "link": "Attachment in group 18 Dec - download pending"}, {"date": "2026-12-18", "country": "UK", "title": "Goldsmiths, University of London", "cat": "01 University Updates", "what": "Sep2027 offer holders do not reapply; IFP Sep2027 not open yet (details Jan, applications ~Feb); Jan2027 CAS deadline extended to 23 Dec 2026; MSc Data Science/AI Jan2027 CAS on hold near capacity - strong applicants notify n.prades@gold.ac.uk", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-18", "country": "Malaysia", "title": "MAHSA University Process Guidelines", "cat": "02 Admission Procedures", "what": "Process guidelines PDF 5p + Application Process PDF 15p shared", "by": "Abdullah", "status": "Current", "link": "Attachments in group 18 Dec - download pending"}, {"date": "2026-12-18", "country": "Turkey", "title": "Turkey Document Attestation Guideline (Compulsory)", "cat": "04 Attestation", "what": "PDF 4 pages, marked compulsory", "by": "Abdullah", "status": "Current", "link": "Attachment in group 18 Dec - download pending"}, {"date": "2026-12-18", "country": "Multi", "title": "Multi Destination Documents Folder", "cat": "04 Attestation", "what": "21 files: Australia, Germany, France, Dubai, Sweden, Turkey visa/attestation/university lists/presentations + Malaysia PDFs. Fixes needed: MAHSA duplicate, NZ presentation in Turkey folder, no UK folder", "by": "Muzammil collection", "status": "Current", "link": "https://drive.google.com/drive/folders/1kgiExmZZ2P2KdnvvS9KTIkRP1um-JRnJ"}, {"date": "2026-12-17", "country": "Pakistan", "title": "Daily Reporting Format", "cat": "07 Compliance", "what": "New daily report format from CEO: outcome files/applications/payments by intake, Jan27 CAS/visa pipeline, leads modification target 120, CRM overview", "by": "Golam Mortuza (as shown)", "status": "Current", "link": ""}, {"date": "2026-12-17", "country": "Germany", "title": "Constructor University - Application Code", "cat": "02 Admission Procedures", "what": "AHZ application code (see INDEX / group) must be entered on every application; portal apply.constructor.university/register", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-17", "country": "Malaysia", "title": "Asia Pacific University Key Entry Requirements", "cat": "01 University Updates", "what": "PDF 5 pages shared", "by": "Abdullah", "status": "Current", "link": "Attachment in group 17 Dec - download pending"}, {"date": "2026-12-17", "country": "Canada", "title": "Canada Agent Training 2026", "cat": "06 Announcements", "what": "PDF 2 pages shared", "by": "Abdullah", "status": "Current", "link": "Attachment in group 17 Dec - download pending"}, {"date": "2026-12-16", "country": "Pakistan", "title": "RCL Credentials Updated", "cat": "07 Compliance", "what": "RCL new credentials updated - do NOT use previous credentials, account may get blocked; check credential sheet (credentials not stored here)", "by": "Abdullah Relationship", "status": "Current", "link": ""}, {"date": "2026-12-16", "country": "UK", "title": "University of Greenwich - Apr & Sep 2027", "cat": "01 University Updates", "what": "Pakistan: Apr27 UG 2026 grads only, PG max 2yr gap (2024+), 5 PG courses; Sep27 UG max 2yr gap (AJK 1yr), PG max 2yr (2025+); early scholarship UG £7,000 total / PG £3,500; apply by 26 Mar 2027, deposit by 30 Apr 2027; Sep course list awaited", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-15", "country": "Germany", "title": "Constructor University Onboarding", "cat": "02 Admission Procedures", "what": "Complete onboarding, register teams on portal, use AHZ application code (see 17 Dec)", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-12-14", "country": "UK", "title": "Heriot-Watt University - Urgent Jan 2027", "cat": "05 Deadlines", "what": "Urgent Jan2027 application/deposit/CAS deadlines - VERIFY: deadline details truncated in view, check group/university before quoting", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-12-11", "country": "UK", "title": "UEA - University of East Anglia", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh (repeated 20 Oct, 10 Nov, 11 Dec)", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-07", "country": "UK", "title": "University of Aberdeen", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh (repeated 22 Oct, 7 Nov, 7 Dec)", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-07", "country": "UK", "title": "University of Law (ULaw)", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-07", "country": "UK", "title": "Northumbria University", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-12-06", "country": "UK", "title": "University of Gloucestershire", "cat": "01 University Updates", "what": "PDF shared in group - contents not yet summarised", "by": "Abdullah", "status": "Verify", "link": "Attachment pending"}, {"date": "2026-12-05", "country": "UK", "title": "London South Bank University (LSBU)", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-05", "country": "UK", "title": "INTO University Partnerships", "cat": "01 University Updates", "what": "Open for upcoming intakes; INTO UK Universities PDF shared", "by": "Abdullah", "status": "Current", "link": "Attachment pending"}, {"date": "2026-12-05", "country": "UK", "title": "Moorgate Business School", "cat": "01 University Updates", "what": "Open for applications", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-12-04", "country": "UK", "title": "University of Bedfordshire", "cat": "01 University Updates - Restriction", "what": "Will not accept Sindh AND cities Lahore, Islamabad, Faisalabad, Rawalpindi, Karachi", "by": "Abdullah / Adam O'Flynn", "status": "Current", "link": ""}, {"date": "2026-12-04", "country": "UK", "title": "Study Group", "cat": "01 University Updates", "what": "Open for upcoming intakes", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-12-03", "country": "Canada", "title": "Yorkville University MBA", "cat": "01 University Updates", "what": "MBA open for upcoming intakes; complete academic + English documents before submission", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-12-03", "country": "Australia", "title": "ECA Australia", "cat": "01 University Updates", "what": "ECA Aus.docx shared; training held 3 Dec", "by": "Abdullah", "status": "Current", "link": "Attachment pending"}, {"date": "2026-12-03", "country": "Germany", "title": "Germany Study Opportunities", "cat": "01 University Updates", "what": "PDF 2 pages shared", "by": "Abdullah", "status": "Current", "link": "Attachment pending"}, {"date": "2026-12-03", "country": "UK", "title": "BCU January 2027 Deadlines", "cat": "05 Deadlines", "what": "Application/deposit/CAS deadlines - VERIFY: list truncated in view", "by": "Yumna", "status": "Verify", "link": ""}, {"date": "2026-12-03", "country": "Malaysia", "title": "Vision University College Malaysia", "cat": "01 University Updates", "what": "Open for applications (Jan 2027 intake noted 19 Oct)", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-11-13", "country": "UK", "title": "University College Birmingham (UCB)", "cat": "01 University Updates", "what": "Discontinued item announced, refund queries refunds@ucb.ac.uk - VERIFY: programme/intake details not exposed; also closed courses Jan2027 noted 22 Oct", "by": "Yumna", "status": "Verify", "link": ""}, {"date": "2026-11-12", "country": "UK", "title": "Nottingham Trent University (NTU) Jan 2027", "cat": "01 University Updates", "what": "Pakistan recruitment, compliance, deposit, CAS deadlines Jan2027 - VERIFY: remainder truncated; superseded in part by 18 Dec NTU docx", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-11-11", "country": "UK", "title": "University of Chester - Autumn 2027 Entry Changes", "cat": "01 University Updates", "what": "No HSSC Humanities/FA/ICom direct UG (foundation route); HSSC Science direct UG min 75% (was 70); no Matric/SSC for foundation, HSSC min 55% (was 50); ALL Pakistani diploma qualifications stopped incl ATHE/Pearson; gap policy truncated - VERIFY gap; course list PDF shared", "by": "Yumna", "status": "Current", "link": "Attachment pending"}, {"date": "2026-11-11", "country": "UK", "title": "University of Hertfordshire Deposit", "cat": "05 Deadlines", "what": "Final full-deposit top-up deadline was 13 Nov 2026, no extensions", "by": "Yumna", "status": "Old", "link": ""}, {"date": "2026-11-11", "country": "Pakistan", "title": "Fees Schedule International Students 2026 (Pakistan Market)", "cat": "02 Admission Procedures", "what": "PDF 1 page shared (F2602) - institution not confirmed in view, VERIFY before use", "by": "Abdullah", "status": "Verify", "link": "Attachment pending"}, {"date": "2026-11-10", "country": "UK", "title": "Robert Gordon University Pre-CAS", "cat": "05 Deadlines", "what": "Pre-CAS interview deadline was 15 Dec 2026", "by": "Abdullah", "status": "Old", "link": ""}, {"date": "2026-11-10", "country": "UK", "title": "OIEG CAS Issuance Deadlines", "cat": "05 Deadlines", "what": "Partner university CAS deadlines - VERIFY: list truncated", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-11-10", "country": "UK", "title": "BCU Critical Updates Jan 2027", "cat": "01 University Updates", "what": "Compliance, deposit, CAS - VERIFY: tail truncated; BCU PDF shared", "by": "Yumna", "status": "Verify", "link": "Attachment pending"}, {"date": "2026-11-07", "country": "UK", "title": "Northumbria London CAS Deadline", "cat": "05 Deadlines", "what": "Final CAS issuance deadline was 11 Dec 2026", "by": "Abdullah", "status": "Old", "link": ""}, {"date": "2026-11-06", "country": "UK", "title": "University of Greenwich", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh (see also 16 Dec study-gap update)", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-11-06", "country": "UK", "title": "Coventry University London Campus", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh - VERIFY: message truncated in WhatsApp view", "by": "Asad Bashir", "status": "Verify", "link": ""}, {"date": "2026-11-06", "country": "UK", "title": "UWE Bristol", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-11-06", "country": "UK", "title": "BPP University", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-11-06", "country": "UK", "title": "University of Plymouth International Pathway College", "cat": "01 University Updates", "what": "International Year Zero and Year One; progression to Plymouth; requirements/fees in attached document", "by": "Abdullah", "status": "Current", "link": "Attachment pending"}, {"date": "2026-11-06", "country": "New Zealand", "title": "UCIC - University of Canterbury International College", "cat": "01 University Updates", "what": "VERIFY: message truncated", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-11-05", "country": "UK", "title": "Nottingham Trent University (NTU) London Campus", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-11-05", "country": "UK", "title": "Queen Margaret University Edinburgh", "cat": "01 University Updates", "what": "Open for September 2027 intake", "by": "Asad Bashir", "status": "Current", "link": ""}, {"date": "2026-11-05", "country": "Germany", "title": "Steinbeis University", "cat": "01 University Updates", "what": "Application fee waiver for students applying through AHZ; PDF shared (repeated Nov/Dec)", "by": "Yumna", "status": "Current", "link": "Attachment pending"}, {"date": "2026-11-05", "country": "UK", "title": "Aston University Birmingham City Centre Campus", "cat": "01 University Updates", "what": "New campus opening - VERIFY: truncated", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-11-05", "country": "Turkey", "title": "Uskudar University", "cat": "01 University Updates", "what": "Applications open - VERIFY: truncated", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-11-04", "country": "UK", "title": "University of Bradford", "cat": "01 University Updates - Restriction", "what": "Pakistan Sindh only not accepted; Islamabad and Punjab accepted. Also Iran, Nigeria, Afghanistan, Ukraine, Bangladesh restrictions", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-11-04", "country": "UK", "title": "Kingston University London Scholarship", "cat": "01 University Updates", "what": "£5,000 International Scholarship Jan2027; apply-by date was 1 Dec 2026 - deadline passed", "by": "Abdullah", "status": "Old", "link": ""}, {"date": "2026-11-04", "country": "Germany", "title": "UE Germany Discount", "cat": "01 University Updates", "what": "Limited-time discount for Pakistani students, Bachelor and Master; contact Relationship Officer - VERIFY still running", "by": "Abdullah", "status": "Verify", "link": ""}, {"date": "2026-11-04", "country": "UK", "title": "University of Law Dependents", "cat": "01 University Updates", "what": "Dependents ONLY for MSc Project Management, MSc Business Analytics, MSc Cyber Security, LLM programmes; no other MSc", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-11-03", "country": "UK", "title": "Cranfield University Dec2026/Mar2027", "cat": "01 University Updates", "what": "Executive MBA part-time commissionable (Pakistan deadline was 4 Nov); Mar2027 MSc Thermal Power / Aerospace Vehicle Design (Pakistan deadline was 30 Nov); Frank Whittle Scholarship up to 50% - deadlines passed", "by": "Abdullah", "status": "Old", "link": ""}, {"date": "2026-11-02", "country": "UK", "title": "University of Southampton", "cat": "01 University Updates", "what": "Open for applications; Jan2027 complete documents before deadline", "by": "Yumna/Abdullah", "status": "Current", "link": ""}, {"date": "2026-11-02", "country": "UK", "title": "Bournemouth University", "cat": "01 University Updates", "what": "Open for upcoming intakes", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-10-31", "country": "UK", "title": "Bangor University", "cat": "01 University Updates", "what": "Open for upcoming intakes", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-10-30", "country": "UK", "title": "University of Salford Urgent Jan 2027", "cat": "05 Deadlines", "what": "VERIFY: deadline details truncated", "by": "Yumna", "status": "Verify", "link": ""}, {"date": "2026-10-28", "country": "Pakistan", "title": "WhatsApp DP", "cat": "06 Announcements", "what": "Update WhatsApp display picture with official AHZ profile picture", "by": "Sir Mafijul", "status": "Old", "link": ""}, {"date": "2026-10-28", "country": "UK", "title": "University of Wolverhampton", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-10-28", "country": "UK", "title": "GBS - Global Banking School", "cat": "01 University Updates", "what": "Open for upcoming intakes", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-10-23", "country": "UK", "title": "University of Plymouth CAS Policy", "cat": "02 Admission Procedures", "what": "CAS only after deposit + complete compliance; English/academic met; documents verified before CAS request", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-10-23", "country": "UK", "title": "Navitas Deadlines", "cat": "05 Deadlines", "what": "VERIFY: deadline list truncated", "by": "Yumna", "status": "Verify", "link": ""}, {"date": "2026-10-20", "country": "UK", "title": "University of Hertfordshire", "cat": "01 University Updates - Restriction", "what": "Will not accept applications from Sindh", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-10-20", "country": "UK", "title": "London Metropolitan University Jan 2027", "cat": "01 University Updates", "what": "Applications open Jan2027; complete documents; deposit/CAS deadlines strict", "by": "Yumna", "status": "Current", "link": ""}, {"date": "2026-10-20", "country": "Malaysia", "title": "MMU International College (MMUIC)", "cat": "01 University Updates", "what": "Open for applications", "by": "Abdullah", "status": "Current", "link": ""}, {"date": "2026-09-26", "country": "UK", "title": "OLD RECORD: University Closure/Restrictions Updates - Pakistan (sheet)", "cat": "01 University Updates", "what": "59 entries, ~46 UK institutions, closures/KPK-AJK restrictions/100% deposit CAS/CAS deadlines; NO date column, duplicates, last edit 26 Sep - verify every line before quoting; 13 universities listed closed Jan2027 for Pakistan", "by": "Existing sheet", "status": "Verify", "link": "https://docs.google.com/spreadsheets/d/1H3FCCC-xZPdzgm8DfD_GNudsktaEhAo_iBMbHBCdrmE/edit"}, {"date": "2026-09-15", "country": "Multi", "title": "Multi-Destination Product 2026 | Pakistan", "cat": "02 Admission Procedures", "what": "129 institutions, 9 country tabs (Sweden Turkey Germany France Dubai Malaysia Australia Ireland NZ): fees/deposit/scholarship/English/intakes/dependents. NOT properly maintained - last edit 15 Sep, VERIFY before quoting to client. Use country tabs, All Institutions tab is incomplete", "by": "Existing sheet", "status": "Verify", "link": "https://docs.google.com/spreadsheets/d/1ogZB8jEA6sFTEyrT8kasHfY4DIbJVlOT/edit"}];
+var view = "week", query = "";
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmtDate(d){
+  var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p=d.split("-"); return (+p[2])+" "+m[(+p[1])-1]+" "+p[0];
+}
+function inView(r){
+  if(view==="closed") return r.cat.indexOf("Restriction")>-1;
+  if(view==="week") return r.date>="2026-12-14";
+  return true;
+}
+function matches(r){
+  if(!inView(r)) return false;
+  if(query){
+    var hay=(r.title+" "+r.what+" "+r.country+" "+r.cat+" "+r.by).toLowerCase();
+    var words=query.toLowerCase().split(/\s+/);
+    for(var i=0;i<words.length;i++){ if(words[i] && hay.indexOf(words[i])<0) return false; }
+  }
+  return true;
+}
+
+var EXTRA = {
+  week:
+    '<div class="box"><h3>Read this first — 14 to 18 December</h3><ul>'+
+    '<li><b>Goldsmiths Jan 2027 CAS deadline: 23 December 2026.</b> MSc Data Science / AI CAS is on hold.</li>'+
+    '<li><b>CRM (18 Dec):</b> every lead must be recorded in the CRM, or strict action will follow.</li>'+
+    '<li><b>New daily report format (17 Dec)</b> — leads target 120.</li>'+
+    '<li><b>RCL passwords have changed (16 Dec).</b> Do not use the old password; the account may be blocked. Get the new one from the credential sheet — passwords are not kept on this page.</li>'+
+    '<li><b>Constructor University (Germany):</b> the AHZ code must be entered on every application — the code is in the 17 Dec update / INDEX.</li>'+
+    '</ul></div>',
+  closed:
+    '<div class="box"><h3>How to read this list</h3>'+
+    '<p>These are the universities not accepting applications from Sindh or certain cities (record from 18 Oct – 18 Dec 2026).</p>'+
+    '<p><b>A university not being on this list does not mean it is open.</b> Search in All Updates as well.</p>'+
+    '<a class="doclink" href="https://docs.google.com/spreadsheets/d/1H3FCCC-xZPdzgm8DfD_GNudsktaEhAo_iBMbHBCdrmE/edit" target="_blank" rel="noopener">Open the old closure sheet (from 26 Sep — verify every line) →</a>'+
+    '<p class="note">Old sheet: 59 entries, about 46 UK institutions, 13 universities listed as closed for Pakistan for Jan 2027. It has no dates and some entries are duplicated, so it is for checking only, not the final word.</p></div>'+
+    '<div class="box"><h3>Other important restrictions</h3><ul>'+
+    '<li><b>Goldsmiths (18 Dec):</b> MSc Data Science / AI Jan 2027 CAS on hold; CAS deadline <b>23 December 2026</b>; IFP Sep 2027 not open yet.</li>'+
+    '<li><b>ULaw dependents:</b> only on MSc Project Management, MSc Business Analytics, MSc Cyber Security and LLM.</li>'+
+    '<li><b>University of Chester, Autumn 2027:</b> no direct UG from HSSC Humanities/FA/ICom; HSSC Science at least 75%; foundation needs HSSC at least 55%, Matric/SSC not accepted; Pakistani diplomas stopped (including ATHE/Pearson).</li>'+
+    '<li><b>University of Greenwich:</b> Apr 2027 UG only for 2026 graduates, PG maximum 2-year gap; Sep 2027 UG maximum 2 years (AJK 1 year), PG maximum 2 years.</li>'+
+    '</ul></div>',
+  all:""
+};
+
+function item(r){
+  var h='<article class="item'+(r.status==="Old"?" old":"")+'">';
+  if(r.status==="Verify") h+='<span class="tag tag-verify">⚠ VERIFY — do not tell the client</span>';
+  if(r.cat.indexOf("Restriction")>-1) h+='<span class="tag tag-restrict">RESTRICTED</span>';
+  if(r.status==="Old") h+='<span class="tag tag-old">OLD UPDATE</span>';
+  h+='<p class="when">'+fmtDate(r.date)+' · '+esc(r.country)+'</p>';
+  h+='<h3>'+esc(r.title)+'</h3>';
+  h+='<p>'+esc(r.what)+'</p>';
+  if(r.status!=="Verify" && /VERIFY/.test(r.what))
+    h+='<p style="margin-top:8px"><span class="tag tag-verify">⚠ Part of this still needs verification</span></p>';
+  if(r.link && /^https?:/.test(r.link))
+    h+='<a class="doclink" href="'+esc(r.link)+'" target="_blank" rel="noopener">Open document / sheet (company login) →</a>';
+  else if(r.link)
+    h+='<p class="pending">Document: '+esc(r.link)+'</p>';
+  if(r.by) h+='<p class="when" style="margin-top:8px">Sent by: '+esc(r.by)+'</p>';
+  h+='</article>';
+  return h;
+}
+
+function render(){
+  var isDocs = view==="docs";
+  document.getElementById("view-list").hidden = isDocs;
+  document.getElementById("view-docs").hidden = !isDocs;
+  var tabs=document.getElementById("tabs").children;
+  for(var i=0;i<tabs.length;i++)
+    tabs[i].setAttribute("aria-selected", tabs[i].dataset.v===view ? "true":"false");
+  if(isDocs) return;
+  var rows=DATA.filter(matches);
+  document.getElementById("list").innerHTML=rows.map(item).join("");
+  document.getElementById("empty").hidden=rows.length>0;
+  document.getElementById("extra").innerHTML = query ? "" : (EXTRA[view]||"");
+  document.getElementById("clear").hidden = !query;
+  var label={all:"updates",closed:"restricted universities",week:"updates this week (14–18 Dec)"}[view];
+  document.getElementById("count").textContent = rows.length+" "+label+" · newest first";
+}
+
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  view=b.dataset.v; render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("q").addEventListener("input",function(e){
+  query=e.target.value.trim(); render();
+});
+document.getElementById("clear").addEventListener("click",function(){
+  query=""; document.getElementById("q").value=""; render();
+});
+render();
+</script>
+</body>
+</html>
